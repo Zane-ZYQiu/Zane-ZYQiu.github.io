@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What Should a World Model Imagine? · Zane Qiu</title>
+<meta name="description" content="Most visual reasoning is measured, not imagined. What a world model should imagine is the consequence under each hypothesis: conditional, causal imagination. 中文版：世界模型应该想象什么。">
+<meta name="author" content="Zongyang (Zane) Qiu">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What Should a World Model Imagine?">
+<meta property="og:description" content="Some thoughts on what a world model should imagine, and why it comes down to causal modeling. 中文版见页内切换。">
+<meta property="og:url" content="https://zane-zyqiu.github.io/essays/world-model-imagination/">
+<meta property="og:image" content="https://zane-zyqiu.github.io/essays/world-model-imagination/cover-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="What Should a World Model Imagine? An essay by Zongyang (Zane) Qiu">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Should a World Model Imagine?">
+<meta name="twitter:description" content="Some thoughts on what a world model should imagine, and why it comes down to causal modeling.">
+<meta name="twitter:image" content="https://zane-zyqiu.github.io/essays/world-model-imagination/cover-en.png">
+<link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<link rel="icon" type="image/png" href="/images/favicon-32x32.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Noto+Serif+SC:wght@400;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f7f8fb; --paper:#ffffff; --ink:#1f2937; --body:#2f3b4b; --muted:#6b7280; --line:#e3e8f0;
+  --accent:#2259bc; --accent-soft:rgba(34,89,188,.09);
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --serif-zh:"Noto Serif SC","Songti SC","STSong",serif;
+  --serif-en:"Source Serif 4",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1420; --paper:#151b29; --ink:#eef1f6; --body:#c9d0dc; --muted:#8a94a8; --line:#253047; --accent:#7aa7ff; --accent-soft:rgba(122,167,255,.12)}
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:28px 20px 80px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+.top a{color:var(--muted);text-decoration:none}
+.top a:hover{color:var(--accent)}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{all:unset;cursor:pointer;padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+article{margin-top:56px}
+h1{color:var(--ink);font-weight:700;line-height:1.3;text-wrap:balance;margin:0 0 18px;letter-spacing:.01em}
+[lang="zh-CN"] h1{font-family:var(--serif-zh);font-size:clamp(28px,5.6vw,40px)}
+[lang="en"] h1{font-family:var(--serif-en);font-weight:600;font-size:clamp(28px,5.4vw,40px);letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;padding-bottom:28px;margin-bottom:36px;border-bottom:1px solid var(--line)}
+.meta a{color:inherit}
+p{margin:0 0 1.35em}
+[lang="zh-CN"] p{font-family:var(--serif-zh);font-size:18px;line-height:2;text-align:left}
+[lang="en"] p{font-family:var(--serif-en);font-size:19.5px;line-height:1.75}
+p.q{color:var(--ink);font-weight:600}
+.end{margin-top:48px;padding:20px 22px;border-radius:12px;background:var(--accent-soft);font-size:15px;line-height:1.7;color:var(--body)}
+.end a{color:var(--accent)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="/essays/">← Essays</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">English</button>
+      <button type="button" data-set="zh" aria-pressed="false">中文</button>
+    </div>
+  </div>
+
+  <article id="zh" lang="zh-CN" hidden>
+    <h1>世界模型应该想象什么</h1>
+    <div class="meta">Zane Qiu · 2026年10月29日</div>
+    <p>我们常常把世界模型理解成脑海中的想象。给它一个场景，它能想象接下来几秒会发生什么；把镜头转过去，它能想象背后是什么样子。我们相信这种对物理世界的想象，就是我们理解世界、做出判断的基础：先在脑子里推演一遍，再决定怎么做。</p>
+    <p>但真正会遇到的推理问题，往往不是这样的。举个例子：桌上有几个看起来一样的球，其中一个更重，手边有一个天平。球放上天平之后哪边重、哪边轻，不是我预判出来的，是我测出来的。我看到天平倾斜，然后从这个结果里得出结论。这是一个理解的过程，而不是一个想象的过程。</p>
+    <p>走迷宫、推箱子也一样。你得先往前走，看到了，在脑子里把地图建起来，然后才知道怎么走。你不可能还没走，就先想象一段自己未来会看到什么、目标在哪。</p>
+    <p>我觉得现实生活里大多数视觉推理都是这样：做一个动作，得到一个反馈，理解它，再推理下一步。而不是先在脑子里放一段画面，想象我的手碰到这个东西会发生什么，再根据这段想象做判断。更何况，如果一件事真能被想象出来，那它就是确定的，好像也就不需要判断了。</p>
+    <p>那世界模型到底起什么作用？如果连这种现实世界的任务都帮不上，这种生成式的世界模型，对智能真的有帮助吗？</p>
+    <p>后来我想明白了一点：问题可能不在于世界模型该不该想象，而在于它想象的是什么。</p>
+    <p>回到天平。我确实没法想象出哪个球更重，但我能想象另一件事：如果 A 重，天平会往左倾；如果 B 重，会往右倾；如果一样重，天平会平。这不是在预测答案，而是在预测“每一种可能下，我会看到什么”。</p>
+    <p>所以真实的推理大概是一个循环：心里维持几种假设，推演做哪个动作最能把它们区分开，去做，看到结果，排除一部分假设。想象负责推演，观察负责排除。</p>
+    <p class="q">那现在的生成式世界模型缺的是什么？</p>
+    <p>我觉得是它总把未来坍缩成一个结果。给它一个天平，它会生成“一段”天平倾斜的画面，看起来很逼真，但对判断毫无帮助。它等于假装已经知道了答案，把本该去测的东西偷偷“想象”掉了。</p>
+    <p>就算多采样几次也不够。生成十段视频，五段左倾、五段右倾，你还是不知道哪段对应哪个球重。推理需要的不是一堆可能的未来，而是“假设”和“后果”之间的对应：看到真实结果时，能沿着这条对应反推回去，知道是哪个假设成立了。</p>
+    <p>所以我现在的看法是：世界模型的想象是智能的一种展现形式，但是我们真正需要的是一种condition下的想象，也就是所谓的“因果建模”。这种因果不只是temporal的因果，而是hierarchical的因果，也就是一个现象在不同的underlying state下表现出不同的现象。并且我们还能通过实际发生的结果，与想象相对比，从而推测背后的underlying principles。</p>
+    <p>如果模型无法做到这件事情，那可能说明它学到的是“画面接下来可能会怎样”，而不是“世界是怎么运作的”。</p>
+    <div class="end">想聊聊的话，欢迎通过<a href="/#meet">主页</a>上的方式联系我。</div>
+  </article>
+
+  <article id="en" lang="en">
+    <h1>What Should a World Model Imagine?</h1>
+    <div class="meta">Zane Qiu · October 29, 2026</div>
+    <p>Many people think of a world model as imagination in the head. Give it a scene and it imagines the next few seconds; turn the camera and it imagines what's behind you. And we tend to believe that this kind of imagination about the physical world is the basis for understanding the world and making judgments: run it in your head first, then decide what to do.</p>
+    <p>But the reasoning problems we actually run into usually don't look like that. Take an example: a few identical-looking balls on a table, one of them heavier, and a balance scale. When the balls go on the scale, I don't predict which side is heavier. I measure it. I see the scale tip, and I draw a conclusion from what I saw. That's understanding, not imagination.</p>
+    <p>Mazes and Sokoban work the same way. You walk forward, you see, you build a map in your head, and only then do you know where to go. You can't imagine, before taking a step, what you'll see later and where the goal will be.</p>
+    <p>I think most visual reasoning in real life looks like this. You act, you get feedback, you make sense of it, you reason about the next step. You don't first play a clip in your head of what happens when your hand touches something, and then decide based on that clip. And if something really can be imagined in advance, it's already determined, so what's left to judge?</p>
+    <p>So what are world models for? If they can't help with tasks like these, do generative world models actually help intelligence at all?</p>
+    <p>Eventually I realized the question might not be whether a world model should imagine, but what it should imagine.</p>
+    <p>Back to the scale. I really can't imagine which ball is heavier. But I can imagine something else: if A is heavier, the scale tips left; if B is heavier, it tips right; if they're equal, it stays level. That isn't predicting the answer. It's predicting what I'd see under each possibility.</p>
+    <p>So real reasoning is roughly a loop: hold a few hypotheses, work out which action would best tell them apart, take it, see the result, rule some hypotheses out. Imagination does the working out; observation does the ruling out.</p>
+    <p class="q">So what are today's generative world models missing?</p>
+    <p>I think it's that they collapse the future into a single outcome. Show one a scale and it renders one clip of the scale tipping. It looks realistic, and it's useless for deciding anything. It quietly pretends to know the answer, imagining away the very thing you were supposed to measure.</p>
+    <p>Sampling more doesn't fix it. Generate ten clips, five tipping left and five tipping right, and you still don't know which clip goes with which ball being heavier. What reasoning needs isn't a pile of possible futures. It's the mapping from hypothesis to consequence, so that when the real outcome arrives you can trace it back and know which hypothesis held.</p>
+    <p>So here's where I've landed. A world model's imagination is one way intelligence shows itself, but what we really need is conditional imagination, what's usually called causal modeling. This causality isn't only temporal but hierarchical: the same phenomenon looks different under different underlying states. And by comparing what actually happens with what we imagined, we can infer the underlying principles behind it.</p>
+    <p>If a model can't do this, it has probably learned “what the frames might look like next,” not “how the world works.”</p>
+    <div class="end">If you'd like to talk about this, reach me through the contact options on my <a href="/#meet">homepage</a>.</div>
+  </article>
+</div>
+<script>
+(function(){
+  var titles={zh:"世界模型应该想象什么 · Zane Qiu",en:"What Should a World Model Imagine? · Zane Qiu"};
+  function setLang(l,push){
+    if(l!=="zh")l="en";
+    document.getElementById("zh").hidden=(l!=="zh");
+    document.getElementById("en").hidden=(l!=="en");
+    document.documentElement.lang=(l==="en"?"en":"zh-CN");
+    document.title=titles[l];
+    document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.set===l))});
+    if(push){try{var u=new URL(location.href);if(l==="zh")u.searchParams.set("lang","zh");else u.searchParams.delete("lang");history.replaceState(null,"",u)}catch(e){}}
+  }
+  document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.dataset.set,true);window.scrollTo({top:0})})});
+  var q=new URLSearchParams(location.search).get("lang");
+  setLang(q==="zh"?"zh":"en",false);
+})();
+</script>
+</body>
+</html>
