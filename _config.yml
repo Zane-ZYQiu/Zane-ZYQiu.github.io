@@ -290,6 +290,15 @@ defaults:
       layout: talk
       author_profile: true
       share: true
+  # Unlisted PDFs: served by direct link only, kept out of sitemap.xml
+  - scope:
+      path: "files/CV_Zongyang.pdf"
+    values:
+      sitemap: false
+  - scope:
+      path: "files/Transcript_Zongyang.pdf"
+    values:
+      sitemap: false
 
 
 # Sass/SCSS
